@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gh-most-followed.pages.dev/sitemap.xml

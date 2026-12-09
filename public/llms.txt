@@ -1,0 +1,14 @@
+# Most Followed GitHub Users
+
+> Lists the 50 most followed GitHub users in each of 120+ countries, ranked by follower count.
+
+Each country has its own page at `https://gh-most-followed.pages.dev/<country>`, for example `/egypt` or `/united%20states`.
+
+## Pages
+
+- [All countries](https://gh-most-followed.pages.dev/): pick a country
+- [Sitemap](https://gh-most-followed.pages.dev/sitemap.xml): every country page
+
+## Source
+
+- [GitHub repository](https://github.com/kerolloz/most-followed-github-users)

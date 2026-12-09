@@ -2,47 +2,49 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Most followed GitHub users" />
-    <title>Most Followed GitHub Users</title>
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-    <link rel="preconnect" href="https://buttons.github.io" crossorigin />
-    <link
-      rel="preconnect"
-      href="https://avatars.githubusercontent.com"
-      crossorigin
+    <title>Most Followed GitHub Users by Country</title>
+    <meta
+      name="description"
+      content="See the 50 most followed GitHub users in Egypt, India, the United States and 120+ other countries."
     />
-    <link rel="preconnect" href="https://unpkg.com" crossorigin />
-    <link
-      rel="stylesheet"
-      type="text/css"
-      href="https://fastly.jsdelivr.net/npm/fomantic-ui@2.9.3/dist/semantic.min.css"
-      async
+    <link rel="canonical" href="%VITE_SITE_URL%/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#1b1c1d" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Most Followed GitHub Users" />
+    <meta property="og:title" content="Most Followed GitHub Users by Country" />
+    <meta
+      property="og:description"
+      content="See the 50 most followed GitHub users in Egypt, India, the United States and 120+ other countries."
     />
+    <meta property="og:url" content="%VITE_SITE_URL%/" />
+    <meta property="og:image" content="%VITE_SITE_URL%/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
 
-    <style>
-      html,
-      body,
-      #app {
-        height: 100%;
-        margin: 0;
-        padding: 0;
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Most Followed GitHub Users",
+        "url": "%VITE_SITE_URL%/",
+        "description": "The 50 most followed GitHub users in each country."
       }
+    </script>
 
-      .ui.vertical.stripe {
-        padding: 2.5em 0em;
-      }
-
-      .country-name {
-        font-variant: small-caps;
-      }
-    </style>
+    <link rel="preconnect" href="https://avatars.githubusercontent.com" />
   </head>
   <body>
     <div id="app"></div>
+    <noscript>
+      <p style="text-align: center; padding: 2rem">
+        This site needs JavaScript to load the most followed GitHub users.
+      </p>
+    </noscript>
     <script async defer src="https://buttons.github.io/buttons.js"></script>
-    <script src="https://unpkg.com/github-api/dist/GitHub.bundle.min.js"></script>
-    <script type="module" src="/src/main.ts" async></script>
+    <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
