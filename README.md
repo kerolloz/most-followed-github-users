@@ -38,6 +38,15 @@ Add an entry to `src/assets/countries.json` mapping the lowercase country name t
 [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) code (used for the flag), for example `"egypt": "eg"`.
 The sitemap is generated from this file at build time.
 
+## Agent discovery
+
+The site publishes machine-readable entry points for AI agents:
+
+- `/.well-known/api-catalog`, `/openapi.json`, `/.well-known/ai-catalog.json`, `/llms.txt`
+- `/.well-known/agent-skills/` (the index and its digests are generated at build time)
+- Markdown versions of pages for `Accept: text/markdown`, plus `Link` headers, served by `functions/_middleware.ts` (Cloudflare Pages Functions; run `npx wrangler pages dev dist` to try it locally)
+- WebMCP tools registered in the browser (`src/lib/webmcp.ts`)
+
 ## Issues
 
 If you encounter any issues with the project, please report them on the GitHub issue tracker.

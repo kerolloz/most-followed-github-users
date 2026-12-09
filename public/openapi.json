@@ -1,0 +1,69 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Most Followed GitHub Users API",
+    "version": "1.0.0",
+    "description": "Returns the most followed GitHub users whose profile location matches a country.",
+    "license": { "name": "MIT" }
+  },
+  "servers": [{ "url": "https://gh-most-followed-api.up.railway.app" }],
+  "externalDocs": {
+    "description": "Agent skill describing how to use this API",
+    "url": "https://gh-most-followed.pages.dev/.well-known/agent-skills/most-followed-github-users/SKILL.md"
+  },
+  "paths": {
+    "/most_followed_users": {
+      "get": {
+        "operationId": "getMostFollowedUsers",
+        "summary": "Most followed GitHub users in a country",
+        "parameters": [
+          {
+            "name": "country",
+            "in": "query",
+            "required": true,
+            "description": "Lowercase country name as listed on https://gh-most-followed.pages.dev, e.g. \"egypt\" or \"united states\".",
+            "schema": { "type": "string", "examples": ["egypt", "united states"] }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Up to 50 users, ordered by follower count (highest first). Entries with an empty login are placeholders and should be ignored.",
+            "content": {
+              "application/json": {
+                "schema": { "type": "array", "items": { "$ref": "#/components/schemas/User" } }
+              }
+            }
+          },
+          "400": {
+            "description": "Missing or invalid country name.",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Error" } }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "User": {
+        "type": "object",
+        "required": ["login", "followers"],
+        "properties": {
+          "login": { "type": "string", "description": "GitHub username." },
+          "name": { "type": "string", "description": "Display name; may be empty." },
+          "bio": { "type": "string", "description": "Profile bio; may be empty." },
+          "followers": {
+            "type": "object",
+            "required": ["totalCount"],
+            "properties": { "totalCount": { "type": "integer" } }
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "properties": { "message": { "type": "string", "examples": ["Invalid country name"] } }
+      }
+    }
+  }
+}

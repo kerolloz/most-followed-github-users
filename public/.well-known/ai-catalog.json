@@ -1,0 +1,32 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Most Followed GitHub Users",
+    "identifier": "did:web:gh-most-followed.pages.dev"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:gh-most-followed.pages.dev:skills:most-followed-github-users",
+      "displayName": "Most followed GitHub users skill",
+      "description": "How to look up the 50 most followed GitHub users in a country.",
+      "type": "text/markdown; profile=\"urn:air:agent-skills\"",
+      "url": "https://gh-most-followed.pages.dev/.well-known/agent-skills/most-followed-github-users/SKILL.md",
+      "representativeQueries": [
+        "Who are the most followed GitHub users in Egypt?",
+        "Top GitHub developers in India by followers",
+        "Most popular GitHub accounts in Germany"
+      ]
+    },
+    {
+      "identifier": "urn:air:gh-most-followed.pages.dev:apis:most-followed-users",
+      "displayName": "Most Followed GitHub Users API",
+      "description": "OpenAPI description of the JSON API behind the site.",
+      "type": "application/vnd.oai.openapi+json",
+      "url": "https://gh-most-followed.pages.dev/openapi.json",
+      "representativeQueries": [
+        "API for most followed GitHub users by country",
+        "Get GitHub users ranked by followers in a country as JSON"
+      ]
+    }
+  ]
+}

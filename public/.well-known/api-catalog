@@ -1,0 +1,9 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://gh-most-followed-api.up.railway.app/",
+      "service-desc": [{ "href": "https://gh-most-followed.pages.dev/openapi.json", "type": "application/vnd.oai.openapi+json" }],
+      "service-doc": [{ "href": "https://gh-most-followed.pages.dev/.well-known/agent-skills/most-followed-github-users/SKILL.md", "type": "text/markdown" }]
+    }
+  ]
+}
