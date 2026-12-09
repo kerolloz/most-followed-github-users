@@ -4,14 +4,17 @@
   import User from "./User.svelte";
 
   export let country: string;
-  const users = api.getMostFollowedUsers(country);
+  $: name = country.toLowerCase();
+  // Refetch whenever the route param changes: svelte-routing reuses this
+  // component when navigating between countries.
+  $: users = api.getMostFollowedUsers(name);
 </script>
 
 <div>
   {#await users}
     <h2>
       Loading users for <span class="ui text large bold country-name"
-        >{country}</span
+        >{name}</span
       >...
     </h2>
     <div class="ui basic huge segment loading" />
@@ -22,13 +25,13 @@
         Back
       </a>
       <div class="current-country">
-        <i class={`medium ${country} flag`} />
-        <span class="ui text large country-name">{country}</span>
+        <i class={`medium ${name} flag`} />
+        <span class="ui text large country-name">{name}</span>
       </div>
     </div>
 
     <div class="ui three stackable cards">
-      {#each users as u, i}
+      {#each users as u, i (u.login)}
         <User {u} rank={i} />
       {/each}
     </div>

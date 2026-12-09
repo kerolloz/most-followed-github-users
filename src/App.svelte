@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Route, Router } from "svelte-routing";
+  import { link, Route, Router } from "svelte-routing";
 
   import Countries from "./lib/Countries.svelte";
   import CountryUsers from "./lib/CountryUsers.svelte";
@@ -16,6 +16,15 @@
         <Route path="/" component={Countries} />
         <Route path="/:country" let:params>
           <CountryUsers country={params.country} />
+        </Route>
+        <Route>
+          <div class="ui segment basic huge center aligned">
+            <h2>Page not found</h2>
+            <a href="/" class="ui left labeled icon button" use:link>
+              <i class="left arrow icon" />
+              Back
+            </a>
+          </div>
         </Route>
       </Router>
     </div>
