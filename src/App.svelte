@@ -1,48 +1,41 @@
 <script lang="ts">
-  import { link, Route, Router } from "svelte-routing";
-
+  import countries from "./assets/countries.json";
   import Countries from "./lib/Countries.svelte";
   import CountryUsers from "./lib/CountryUsers.svelte";
   import Footer from "./lib/Footer.svelte";
   import Header from "./lib/Header.svelte";
-  export let url = "";
+  import NotFound from "./lib/NotFound.svelte";
+  import { route } from "./lib/router.svelte";
+
+  function decode(segment: string) {
+    try {
+      return decodeURIComponent(segment);
+    } catch {
+      return null;
+    }
+  }
+
+  const segments = $derived(route.path.split("/").filter(Boolean));
+  const country = $derived(
+    segments.length === 1 ? decode(segments[0])?.trim().toLowerCase() : null
+  );
+  const code = $derived(
+    country ? (countries as Record<string, string>)[country] : undefined
+  );
 </script>
 
-<main class="main-wrapper">
-  <Header />
-  <div class="ui middle aligned centered grid vertical stripe middle-content">
-    <div class="ui container">
-      <Router {url}>
-        <Route path="/" component={Countries} />
-        <Route path="/:country" let:params>
-          <CountryUsers country={params.country} />
-        </Route>
-        <Route>
-          <div class="ui segment basic huge center aligned">
-            <h2>Page not found</h2>
-            <a href="/" class="ui left labeled icon button" use:link>
-              <i class="left arrow icon" />
-              Back
-            </a>
-          </div>
-        </Route>
-      </Router>
-    </div>
-  </div>
-  <Footer />
+<Header compact={segments.length > 0} />
+
+<main id="main">
+  {#if segments.length === 0}
+    <Countries />
+  {:else if country}
+    {#key country}
+      <CountryUsers {country} {code} />
+    {/key}
+  {:else}
+    <NotFound />
+  {/if}
 </main>
 
-<style>
-  .main-wrapper {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-  }
-
-  .middle-content {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-</style>
+<Footer />

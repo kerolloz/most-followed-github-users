@@ -1,59 +1,108 @@
 <script lang="ts">
-  import { link } from "svelte-routing";
-  import api from "../services/api";
+  import api, { type IUser } from "../services/api";
+  import { countryPath, link } from "./router.svelte";
+  import { countryLabel, SITE_NAME, setPageMeta } from "./seo";
+  import Flag from "./Flag.svelte";
   import User from "./User.svelte";
 
-  export let country: string;
-  $: name = country.toLowerCase();
-  // Refetch whenever the route param changes: svelte-routing reuses this
-  // component when navigating between countries.
-  $: users = api.getMostFollowedUsers(name);
+  let { country, code }: { country: string; code?: string } = $props();
+
+  // App wraps this component in {#key country}, so each country gets a
+  // fresh instance and a fresh request.
+  let attempt = $state(0);
+  const users: Promise<IUser[]> = $derived.by(() => {
+    attempt;
+    return api.getMostFollowedUsers(country);
+  });
+
+  const label = $derived(countryLabel(country));
+
+  $effect(() => {
+    setPageMeta({
+      title: `Most Followed GitHub Users in ${label} | ${SITE_NAME}`,
+      description: `The top 50 most followed GitHub users in ${label}, ranked by follower count.`,
+      path: countryPath(country),
+    });
+  });
 </script>
 
-<div>
-  {#await users}
-    <h2>
-      Loading users for <span class="ui text large bold country-name"
-        >{name}</span
-      >...
+<section class="container">
+  <div class="page-head">
+    <a href="/" class="button" use:link>
+      <svg viewBox="0 0 24 24" aria-hidden="true"
+        ><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20z" /></svg
+      >
+      All countries
+    </a>
+    <h2 class="page-title">
+      <Flag {code} size={1.5} eager />
+      <span>Most followed in {label}</span>
     </h2>
-    <div class="ui basic huge segment loading" />
-  {:then users}
-    <div class="ui segment basic my-segment">
-      <a href="/" class="ui left labeled icon button" use:link>
-        <i class="left arrow icon" />
-        Back
-      </a>
-      <div class="current-country">
-        <i class={`medium ${name} flag`} />
-        <span class="ui text large country-name">{name}</span>
-      </div>
-    </div>
+  </div>
 
-    <div class="ui three stackable cards">
-      {#each users as u, i (u.login)}
-        <User {u} rank={i} />
+  {#await users}
+    <p class="visually-hidden" role="status">Loading users for {label}…</p>
+    <!-- Placeholder cards keep the layout stable while the list loads. -->
+    <ol class="user-grid" aria-hidden="true">
+      {#each Array(8) as _, i (i)}
+        <li><User rank={i + 1} /></li>
       {/each}
-    </div>
+    </ol>
+  {:then users}
+    {#if users.length}
+      <ol class="user-grid">
+        {#each users as u, i (u.login)}
+          <li><User {u} rank={i + 1} /></li>
+        {/each}
+      </ol>
+    {:else}
+      <p class="state">No users found for {label}.</p>
+    {/if}
   {:catch error}
-    <div class="ui segment basic huge">
-      <span class="ui error text large">
-        {error.message}
-      </span>
+    <div class="state error" role="alert">
+      <p>{error.message}</p>
+      <button class="button" onclick={() => attempt++}>Try again</button>
     </div>
   {/await}
-</div>
+</section>
 
 <style>
-  .my-segment {
+  .page-head {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    justify-content: center;
-    gap: 1rem;
-    margin: 2rem 0;
+    gap: 1rem 1.5rem;
+    margin-bottom: 1.75rem;
   }
-  .current-country {
+  .page-title {
     display: flex;
     align-items: center;
+    gap: 0.75rem;
+    margin: 0;
+    font-size: clamp(1.35rem, 3vw, 1.85rem);
+  }
+  .user-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
+    gap: clamp(0.75rem, 2vw, 1.25rem);
+  }
+  .state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: 4rem 1rem;
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    text-align: center;
+  }
+  .state p {
+    margin: 0;
+  }
+  .error {
+    color: var(--danger);
   }
 </style>

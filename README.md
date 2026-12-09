@@ -16,18 +16,27 @@
 
 To get started with the project, follow these steps:
 
-1. Clone the repository  
-1. Install dependencies using `npm install`
-1. Update the `VITE_API_BASE_URL` variable in the `.env` file.
-1. Start the development server using `npm run dev`
+1. Clone the repository
+1. Use Node.js 22 (see `.node-version`)
+1. Install dependencies using `yarn install`
+1. Update the `VITE_API_BASE_URL` variable in the `.env` file (and `VITE_SITE_URL` if you deploy elsewhere).
+1. Start the development server using `yarn dev`
 
 ## Building for Production
 
 To build the project for production, run the following command:
 
 ```bash
-npm run build
+yarn build
 ```
+
+Run `yarn run check` to type-check the project.
+
+## Adding a country
+
+Add an entry to `src/assets/countries.json` mapping the lowercase country name to its
+[ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) code (used for the flag), for example `"egypt": "eg"`.
+The sitemap is generated from this file at build time.
 
 ## Issues
 
