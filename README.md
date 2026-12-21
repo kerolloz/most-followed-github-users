@@ -18,19 +18,19 @@ To get started with the project, follow these steps:
 
 1. Clone the repository
 1. Use Node.js 22 (see `.node-version`)
-1. Install dependencies using `yarn install`
+1. Install dependencies using `bun install`
 1. Update the `VITE_API_BASE_URL` variable in the `.env` file (and `VITE_SITE_URL` if you deploy elsewhere).
-1. Start the development server using `yarn dev`
+1. Start the development server using `bun dev`
 
 ## Building for Production
 
 To build the project for production, run the following command:
 
 ```bash
-yarn build
+bun run build
 ```
 
-Run `yarn run check` to type-check the project.
+Run `bun run check` to type-check the project.
 
 ## Adding a country
 

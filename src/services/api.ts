@@ -25,9 +25,7 @@ export default {
     try {
       const response = await fetch(url, { signal: AbortSignal.timeout(TIMEOUT_MS) });
       if (!response.ok) throw new Error(await failureReason(response));
-      const users: IUser[] = await response.json();
-      // The API pads its list with placeholder entries that have no login.
-      return users.filter((u) => u.login);
+      return (await response.json()) as IUser[];
     } catch (error) {
       console.error(error);
       const reason =
